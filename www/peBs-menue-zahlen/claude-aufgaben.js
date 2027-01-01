@@ -105,7 +105,7 @@ class PebsClaudeAufgaben extends HTMLElement {
   _zeichnen() {
     if (!this.shadowRoot) {
       this.attachShadow({ mode: "open" }).innerHTML = `<style>
-        :host { display: block; } ha-card { max-width: 900px; margin: 0 auto; padding: 16px; box-sizing: border-box; user-select: text; }
+        :host { display: block; } ha-card { padding: 16px; box-sizing: border-box; user-select: text; }
         h2 { margin: 0 0 4px; font-size: 20px; font-weight: 500; } h3 { margin: 0; font-size: 16px; font-weight: 600; flex: 1; min-width: 0; }
         p { margin: 6px 0; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; } .grau { color: var(--secondary-text-color); }
         .aufgabe { margin-top: 12px; padding: 12px; border-radius: 12px; border-left: 5px solid var(--success-color,#43a047); background: color-mix(in srgb, var(--primary-text-color) 5%, transparent); }

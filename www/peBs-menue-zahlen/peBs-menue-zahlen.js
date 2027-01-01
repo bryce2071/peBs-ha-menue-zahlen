@@ -1,4 +1,4 @@
-/* peBs Menü-Zahlen 2.18.0
+/* peBs Menü-Zahlen 2.18.1
  * Zeigt in der Seitenleiste neben den Menüpunkten, wie viel dort offen ist (wie bei „Benachrichtigungen“), dieselbe
  * Zahl oben am Tab, in dem es zu erledigen ist, und innen am Reiter der Karte – überall in derselben Farbe und Form.
  * Orange = zählt im Menü mit, grau = nur eine Anzahl. Aussehen für alle peBs-Karten: STIL und STIL_JE_KARTE.
@@ -44,8 +44,8 @@
  * Karte – in dem Element, das pebsEinstellungenPlatz() zurückgibt (null = Bereich zu). Beschreibung in der README.
  * Neuer Unterpunkt: in KARTEN eintragen und in der Ressource ?v= erhöhen.
  */
-import { claudeAufgaben } from "./claude-aufgaben.js?v=2.15.0";
-const VERSION = "2.18.0";
+import { claudeAufgaben } from "./claude-aufgaben.js?v=2.18.1";
+const VERSION = "2.18.1";
 const SCHLUESSEL = "pebs_menue_zahlen";
 const zahl = (w) => Math.max(0, parseInt(w, 10) || 0);
 const wert = (h, id) => zahl(h.states[id]?.state);

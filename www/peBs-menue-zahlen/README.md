@@ -1,6 +1,6 @@
 # peBs Menü-Zahlen und Claude-Aufgaben
 
-Kein GitHub-Repo – die Dateien liegen nur hier. Stand: 2.15.0 (30.12.2026).
+Kein GitHub-Repo – die Dateien liegen nur hier. Stand: 2.18.1 (1.1.2027).
 
 | Thema | Datei |
 |---|---|
@@ -27,6 +27,7 @@ Kein GitHub-Repo – die Dateien liegen nur hier. Stand: 2.15.0 (30.12.2026).
 - Seit 2.12.1 (sein „Ja“ vom 29.12.2026): Fehler und ausgebliebene Läufe stehen im Persönlichen Assistenten unter „Zu tun“ › „Zu entscheiden“ › „Geplante Claude-Aufgaben mit Problem“. Das liefert `pyscript/claude_aufgaben.py` mit der eigenen Domain `pebs_claude_aufgaben` (Dienste `assistent_offen`, `assistent_entscheiden` – die Karte des Assistenten und `entscheidungen` in `peBs-menue-zahlen.js` fragen jede Domain mit diesen beiden Diensten ab; am Assistenten ist nichts geändert). „Gesehen“ und „Wieder zählen“ merkt `pyscript/claude_aufgaben.json`. Die Regeln stehen doppelt (dort `_probleme`, hier `stand()` in `AUFGABEN`): Zeitplan oder Regel geändert → an beiden Stellen. Nicht gemeldet: Paperless (stellt der Assistent selbst unter „Paperless aufräumen“) und ein ausgebliebener Lauf der BVB-Recherche (steht in keinem Sensor).
 - Ein Fehler oder ein ausgebliebener Lauf steht als Zeile mit rotem Rand an der Aufgabe, nur zur Information. Eine Anmerkung vom letzten Lauf steht zugeklappt unter „Rückmeldung vom letzten Lauf“.
 - „Alle Aufgaben bei Claude öffnen“ öffnet die Liste `claude.ai/scheduled-task`. Die Adresse eines einzelnen geplanten Laufs kennt Home Assistant nicht.
+- Volle Breite (ab 2.18.1, sein Wunsch vom 1.1.2027): keine Höchstbreite und nicht mittig an `ha-card` – nicht wieder einbauen.
 - Die Uhrzeiten stehen in `AUFGABEN` (Feld `plan`). Ändert sich ein Zeitplan bei Claude, hier mitziehen.
 - Nicht dabei: „Restwert Astra schätzen“ (einmal im Monat am 15.).
 - Daten: Sensoren von Assistent, Kaufwünsche, Bestellliste und Strom & Wasser; Websocket `pebs_bvb/daten` und `pebs_update_ueberwachung/daten`; Dienst `pyscript.paperless_ordnung_posteingang` mit `probelauf: true` (nur für den Satz bei „Paperless – Tags vergeben“).
