@@ -6,7 +6,7 @@ Meldung „Geplante Claude-Aufgaben mit Problem“ für den Persönlichen Assist
 
 Dies ist eine **Sicherung** der Dateien aus Home Assistant (Stand 01.01.2027, Version 2.17.0). Das Repo ist noch nicht für
 den Marketplace eingerichtet; in Home Assistant liegt die Karte in `www/peBs-menue-zahlen/` und ist als
-Dashboard-Ressource `/local/peBs-menue-zahlen/peBs-menue-zahlen.js?v=2.17.0` angemeldet.
+Dashboard-Ressource `/local/peBs-menue-zahlen/peBs-menue-zahlen.js?v=2.18.0` angemeldet.
 
 ## Inhalt
 

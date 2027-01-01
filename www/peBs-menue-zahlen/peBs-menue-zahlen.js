@@ -1,4 +1,4 @@
-/* peBs Menü-Zahlen 2.17.0
+/* peBs Menü-Zahlen 2.18.0
  * Zeigt in der Seitenleiste neben den Menüpunkten, wie viel dort offen ist (wie bei „Benachrichtigungen“), dieselbe
  * Zahl oben am Tab, in dem es zu erledigen ist, und innen am Reiter der Karte – überall in derselben Farbe und Form.
  * Orange = zählt im Menü mit, grau = nur eine Anzahl. Aussehen für alle peBs-Karten: STIL und STIL_JE_KARTE.
@@ -45,7 +45,7 @@
  * Neuer Unterpunkt: in KARTEN eintragen und in der Ressource ?v= erhöhen.
  */
 import { claudeAufgaben } from "./claude-aufgaben.js?v=2.15.0";
-const VERSION = "2.17.0";
+const VERSION = "2.18.0";
 const SCHLUESSEL = "pebs_menue_zahlen";
 const zahl = (w) => Math.max(0, parseInt(w, 10) || 0);
 const wert = (h, id) => zahl(h.states[id]?.state);
@@ -267,6 +267,9 @@ const KARTEN = [
       ["datenbank", "Datenbank & Statistik"], ["system", "System & Hardware"], ["update", "Vor dem nächsten Update"], ["karten", "Dashboards & Karten"]].map(([key, name]) => (
       { key, name, was: "offene Hinweise aus den Logs", einheit: `Hinweise zu „${name}“`, knopf: `.pchip[data-bereich="${key}"]`, aus: true, n: (h) => zahl(h.states["sensor.pebs_logs_offene_hinweise"]?.attributes?.bereiche?.[name]) }))
       .concat([{ key: "neustart", name: "Neustart gewünscht", extra: true, was: "Claude-Chats, die auf einen Neustart von Home Assistant warten", einheit: "warten auf einen Neustart", knopf: '.tab[data-tab="neustarts"]', n: (h) => wert(h, "sensor.pebs_logs_neustart_wuensche") }]) },
+  { pfad: "dashboard-sonstiges", karte: "pebs-datensicherung-karte", tab: "datensicherung", wo: "Datensicherung", name: "Sonstiges", teile: [
+    { key: "auffaellig", name: "Datensicherung", was: "Sicherung fehlgeschlagen oder überfällig, oder eine Integration hat plötzlich viel weniger Daten", einheit: "Auffälligkeiten bei der Datensicherung", n: (h) => wert(h, "sensor.pebs_datensicherung_auffaellig") },
+  ] },
   { pfad: "lovelace", karte: "portainer-updates-karte", tab: "1", wo: "Portainer", name: "Home-Dashboard", teile: [
     { key: "nicht_gestartet", name: "Portainer", was: "Apps, die laufen sollten, aber nicht laufen", einheit: "Apps laufen nicht", n: (h) => wert(h, "sensor.pebs_portainer_updates_nicht_gestartet") },
   ] },
@@ -706,6 +709,7 @@ class PebsMenueZahlen extends HTMLElement {
       </style><ha-card><details><summary>Zahlen im Menü links: was mitzählt (ein- und ausschalten)</summary>
         <p>Neben einem Menüpunkt steht, wie viel dort offen ist. Dieselbe Zahl steht oben am Tab und innen am Reiter der Karte. Bei jeder Stufe ergeben die orangen Zahlen zusammen die Zahl darüber.</p>
         <p><span class="m o">3</span> <b class="t">Orange</b> zählt im Menü mit. <span class="m g">3</span> <b class="t">Grau</b> ist nur eine Anzahl und zählt nicht mit.</p>
+        <p><b class="t">Neu in 2.18:</b> Die Datensicherung zählt bei „Sonstiges“ mit, wenn eine Sicherung fehlgeschlagen oder überfällig ist oder eine Integration plötzlich viel weniger Daten hat.</p>
         <p><b class="t">Neu in 2.17:</b> Offene Reklamationen der CGM-Sensoren zählen bei „Gesundheit“ mit (Unterpunkt „Reklamationen“ der Medikamente-Karte) – offen, Ersatz zugesagt, bestellt oder unterwegs. Abschalten wie jeden Unterpunkt.</p>
         <p><b class="t">Neu in 2.16:</b> Die Überschriften „Im Menü mitzählen – …“ hinter dem Zahnrad sind jetzt graue Balken über die ganze Breite, wie die übrigen Überschriften in den Einstellungen der Karten.</p>
         <p><b class="t">Neu in 2.15:</b> Der Einstellungsbereich hinter dem Zahnrad ist jetzt blau umrandet statt orange, und die Zeilen zum Schließen oben und unten sind blau mit weißer Schrift – so sehen Einstellungen in allen Karten gleich aus. Die Zahlen selbst und die Schalter bleiben orange.</p>
